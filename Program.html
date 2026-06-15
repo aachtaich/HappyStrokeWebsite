@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Happy Stroke — Program</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="happy-stroke/styles.css">
+<style>
+  .prog-app { max-width: 820px; margin: 0 auto; background: var(--surface); min-height: 100vh; }
+  .prog-hero { position: relative; overflow: hidden; color: #fff; padding: 30px 22px 34px; }
+  .prog-hero .confetti i { opacity: .5; }
+  .prog-back {
+    display: inline-flex; align-items: center; gap: 7px; font-weight: 700; font-size: 14px;
+    color: #fff; background: rgba(255,255,255,.18); padding: 8px 15px; border-radius: 999px; backdrop-filter: blur(4px);
+    position: relative; z-index: 2;
+  }
+  .prog-back svg { width: 16px; height: 16px; }
+  html[dir='rtl'] .prog-back svg { transform: scaleX(-1); }
+  .prog-langs { position: absolute; top: 26px; inset-inline-end: 22px; z-index: 3; display: flex; gap: 3px; background: rgba(255,255,255,.16); border-radius: 999px; padding: 3px; backdrop-filter: blur(4px); }
+  .prog-langs button { font-family: var(--font-display); font-weight: 600; font-size: 12px; padding: 5px 9px; border-radius: 999px; color: rgba(255,255,255,.85); }
+  .prog-langs button.active { background: #fff; color: var(--ink); }
+  .prog-hero .num {
+    width: 54px; height: 54px; border-radius: 16px; background: rgba(255,255,255,.22); display: grid; place-items: center;
+    font-family: var(--font-display); font-weight: 700; font-size: 26px; margin: 26px 0 14px; position: relative; z-index: 2;
+  }
+  .prog-hero .pillar { font-family: var(--font-display); font-weight: 600; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; opacity: .92; position: relative; z-index: 2; }
+  html[dir='rtl'] .prog-hero .pillar { letter-spacing: 0; }
+  .prog-hero h1 { color: #fff; font-size: clamp(32px, 8vw, 46px); margin: 8px 0 10px; position: relative; z-index: 2; }
+  .prog-hero .tagline { font-size: 18px; font-style: italic; font-weight: 600; opacity: .95; position: relative; z-index: 2; max-width: 32ch; }
+  .prog-price {
+    display: inline-flex; align-items: baseline; gap: 7px; margin-top: 20px; position: relative; z-index: 2;
+    background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 14px;
+  }
+  .prog-price .amt { font-family: var(--font-display); font-weight: 700; font-size: 22px; color: var(--c-yellow); }
+  .prog-price .per { font-size: 12px; font-weight: 700; opacity: .85; }
+
+  .prog-body { padding: 34px 22px 48px; }
+  .prog-body h2 { font-size: 24px; margin-bottom: 12px; }
+  .prog-body .lead { font-size: 16.5px; color: var(--ink-soft); margin-bottom: 26px; }
+  .prog-section { margin-bottom: 26px; }
+  .prog-section .chip-label { margin-top: 0; }
+  .prog-note {
+    display: flex; gap: 12px; align-items: flex-start; padding: 18px 20px; border-radius: var(--radius-md);
+    background: var(--surface-2); border: 1.5px dashed var(--line); color: var(--ink-soft); font-size: 14.5px; margin: 8px 0 30px;
+  }
+  .prog-note .ico { width: 34px; height: 34px; border-radius: 10px; background: #fff; display: grid; place-items: center; flex: none; box-shadow: var(--shadow-soft); }
+  .prog-note .ico svg { width: 18px; height: 18px; color: var(--accent); }
+  .prog-cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .prog-cta-row .btn { flex: 1; min-width: 200px; }
+  .prog-foot { background: var(--ink); color: rgba(255,255,255,.6); text-align: center; padding: 24px; font-size: 13px; }
+  .prog-foot b { color: #fff; font-family: var(--font-display); }
+  #prog-missing { padding: 80px 22px; text-align: center; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+<div class="prog-app" id="prog-app"></div>
+
+<template id="__bundler_thumbnail">
+  <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <rect width="100" height="100" fill="#2e8fd6"/>
+    <text x="50" y="46" font-family="sans-serif" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">3C</text>
+    <text x="50" y="68" font-family="sans-serif" font-size="9" fill="#fff" text-anchor="middle">Program</text>
+  </svg>
+</template>
+
+<script src="happy-stroke/data.js"></script>
+<script>
+(function () {
+  const { PROGRAMS, T } = window.HS;
+  const ACCENT = { communicate: 'var(--c-blue)', connect: 'var(--c-pink)', create: 'var(--c-orange)' };
+  const ACCENT_SOLID = { communicate: '#2e8fd6', connect: '#f07fa8', create: '#ff7a33' };
+
+  const params = new URLSearchParams(location.search);
+  const pid = params.get('p') || 'communicate';
+
+  let lang = 'en';
+  try { lang = (JSON.parse(localStorage.getItem('hs_state_v1')) || {}).lang || 'en'; } catch (e) {}
+
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const t = (k) => (T[lang] && T[lang][k] != null ? T[lang][k] : T.en[k] || k);
+  const L = (o) => (o[lang] != null ? o[lang] : o.en);
+  const idx = PROGRAMS.findIndex((p) => p.id === pid);
+  const prog = PROGRAMS[idx];
+
+  const ICON = {
+    back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
+    spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>',
+  };
+
+  function confetti(accent) {
+    const dots = [
+      { x: '8%', y: '20%', s: 22 }, { x: '86%', y: '14%', s: 14 }, { x: '92%', y: '64%', s: 20 },
+      { x: '70%', y: '84%', s: 12 }, { x: '20%', y: '76%', s: 10 }, { x: '50%', y: '8%', s: 9 },
+    ];
+    return `<div class="confetti">${dots.map((d) => `<i class="cf-dot" style="width:${d.s}px;height:${d.s}px;background:#fff;left:${d.x};top:${d.y}"></i>`).join('')}</div>`;
+  }
+
+  function render() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = T[lang].dir;
+    const app = document.getElementById('prog-app');
+
+    if (!prog) {
+      app.innerHTML = `<div id="prog-missing"><h2>Program not found</h2><p><a href="Happy Stroke.html" style="color:var(--brand);font-weight:700">← Back to site</a></p></div>`;
+      return;
+    }
+
+    document.title = 'Happy Stroke — ' + L(prog.program);
+    const langs = ['ar', 'fr', 'en'];
+    const skills = L(prog.skills).map((s) => `<span class="chip skill">${esc(s)}</span>`).join('');
+    const acts = L(prog.activities).map((a) => `<span class="chip">${esc(a)}</span>`).join('');
+
+    app.innerHTML = `
+      <section class="prog-hero" style="background:${ACCENT[pid]};--accent:${ACCENT[pid]}">
+        ${confetti()}
+        <a class="prog-back" href="Happy Stroke.html#programs">${ICON.back}${esc(t('prog_back'))}</a>
+        <div class="prog-langs">${langs.map((l) => `<button data-l="${l}" class="${lang === l ? 'active' : ''}">${l.toUpperCase()}</button>`).join('')}</div>
+        <div class="num">${idx + 1}</div>
+        <div class="pillar">${esc(t('exp_pillar'))} · ${esc(L(prog.pillar))}</div>
+        <h1>${esc(L(prog.program))}</h1>
+        <div class="tagline">${esc(L(prog.tagline))}</div>
+        <div class="prog-price"><span class="amt">${prog.price} DH</span><span class="per">${esc(t('per_child'))}</span></div>
+      </section>
+      <div class="prog-body" style="--accent:${ACCENT[pid]}">
+        <div class="prog-section">
+          <h2>${esc(t('prog_about'))}</h2>
+          <p class="lead">${esc(L(prog.desc))}</p>
+        </div>
+        <div class="prog-section">
+          <div class="chip-label">${esc(t('exp_skills'))}</div>
+          <div class="chips">${skills}</div>
+        </div>
+        <div class="prog-section">
+          <div class="chip-label">${esc(t('exp_activities'))}</div>
+          <div class="chips">${acts}</div>
+        </div>
+        <div class="prog-note">
+          <span class="ico">${ICON.spark}</span>
+          <span>${esc(t('prog_more_soon'))}</span>
+        </div>
+        <div class="prog-cta-row">
+          <a href="Happy Stroke.html#booking" class="btn btn-primary btn-lg" style="background:${ACCENT[pid]};box-shadow:0 12px 24px -12px ${ACCENT_SOLID[pid]}">${esc(t('prog_book_cta'))}</a>
+          <a href="Happy Stroke.html#programs" class="btn btn-ghost btn-lg">${esc(t('prog_back'))}</a>
+        </div>
+      </div>
+      <footer class="prog-foot"><b>Happy Stroke</b> · ${esc(t('footer_tag'))}</footer>`;
+  }
+
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-l]');
+    if (b) {
+      lang = b.dataset.l;
+      try { const st = JSON.parse(localStorage.getItem('hs_state_v1')) || {}; st.lang = lang; localStorage.setItem('hs_state_v1', JSON.stringify(st)); } catch (err) {}
+      render();
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

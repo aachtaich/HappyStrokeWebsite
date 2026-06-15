@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Stroke — Responsive Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --c-red:#ef5340; --c-yellow:#f7bd2e; --c-green:#36b56b; --c-blue:#2e8fd6; --c-pink:#f07fa8; --c-teal:#1fb3aa;
+    --ink:#2a2930;
+  }
+  body {
+    font-family:'Plus Jakarta Sans', system-ui, sans-serif; color:var(--ink);
+    background:
+      radial-gradient(circle at 12% 14%, rgba(247,189,46,.16), transparent 36%),
+      radial-gradient(circle at 88% 12%, rgba(46,143,214,.14), transparent 34%),
+      radial-gradient(circle at 82% 86%, rgba(240,127,168,.16), transparent 38%),
+      radial-gradient(circle at 8% 84%, rgba(54,181,107,.14), transparent 36%),
+      linear-gradient(160deg, #faf8f3, #f1eee7);
+    min-height:100vh; padding:34px 22px 60px; overflow-x:hidden;
+  }
+  .head { text-align:center; max-width:680px; margin:0 auto 12px; position:relative; z-index:2; }
+  .head .eyebrow { font-size:13px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--c-red); }
+  .head h1 { font-size:clamp(26px,5vw,38px); font-weight:800; letter-spacing:-.02em; margin:8px 0 8px; }
+  .head p { color:#6b6975; font-size:15.5px; max-width:46ch; margin:0 auto; }
+
+  .hint { display:inline-flex; align-items:center; gap:8px; margin-top:14px; background:#fff; border:1px solid #ececea;
+    padding:8px 15px; border-radius:999px; font-size:13px; font-weight:600; color:#6b6975; box-shadow:0 6px 18px -10px rgba(40,40,50,.4); white-space:nowrap; max-width:100%; }
+  .hint b { color:var(--ink); }
+  .hint .dot { width:8px; height:8px; border-radius:50%; background:var(--c-green); }
+
+  .stage {
+    display:flex; align-items:flex-end; justify-content:center; gap:46px; flex-wrap:wrap;
+    max-width:1200px; margin:40px auto 0; position:relative; z-index:2;
+  }
+
+  /* ---- Laptop ---- */
+  .device-label { text-align:center; font-size:12px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#a6a4af; margin-bottom:14px; }
+  .laptop-wrap { width:780px; max-width:100%; }
+  .laptop { position:relative; }
+  .screen {
+    background:#fff; border:11px solid #1f1e24; border-radius:22px 22px 0 0; overflow:hidden;
+    box-shadow:0 40px 80px -40px rgba(30,28,34,.55); position:relative;
+  }
+  .chrome { height:38px; background:#f3f1ee; border-bottom:1px solid #e7e4df; display:flex; align-items:center; gap:8px; padding:0 14px; }
+  .chrome .lights { display:flex; gap:6px; }
+  .chrome .lights i { width:11px; height:11px; border-radius:50%; }
+  .chrome .url {
+    flex:1; max-width:340px; margin:0 auto; background:#fff; border:1px solid #e7e4df; border-radius:999px;
+    height:23px; display:flex; align-items:center; justify-content:center; gap:7px; font-size:12px; color:#8a8893; font-weight:600;
+  }
+  .chrome .url svg { width:11px; height:11px; }
+  .viewport { position:relative; width:100%; height:472px; overflow:hidden; background:#fff; }
+  .viewport iframe { position:absolute; top:0; left:0; width:1300px; height:797px; border:0; transform:scale(.5908); transform-origin:top left; }
+  .laptop .base {
+    height:15px; background:linear-gradient(#d7d4ce,#bdb9b2); border-radius:0 0 12px 12px;
+    margin:0 -22px; position:relative; box-shadow:0 18px 30px -16px rgba(30,28,34,.5);
+  }
+  .laptop .base::after { content:''; position:absolute; top:0; left:50%; transform:translateX(-50%); width:120px; height:7px; background:#a9a59d; border-radius:0 0 9px 9px; }
+
+  /* ---- Phone ---- */
+  .phone-wrap { width:312px; max-width:100%; }
+  .phone {
+    position:relative; background:#1f1e24; border-radius:42px; padding:11px;
+    box-shadow:0 40px 80px -36px rgba(30,28,34,.6); 
+  }
+  .phone .pscreen { position:relative; width:290px; max-width:100%; height:600px; background:#fff; border-radius:32px; overflow:hidden; }
+  .phone .notch { position:absolute; top:0; left:50%; transform:translateX(-50%); width:120px; height:24px; background:#1f1e24; border-radius:0 0 16px 16px; z-index:5; }
+  .phone .pscreen iframe { position:absolute; top:0; left:0; width:400px; height:828px; border:0; transform:scale(.725); transform-origin:top left; }
+  .phone .side { position:absolute; right:-3px; top:120px; width:3px; height:54px; background:#1f1e24; border-radius:0 3px 3px 0; }
+  .phone .side.s2 { top:186px; height:34px; }
+  .phone .side.left { right:auto; left:-3px; top:150px; height:44px; border-radius:3px 0 0 3px; }
+
+  @media (max-width:860px) {
+    .stage { gap:34px; }
+    .laptop-wrap { width:100%; }
+    .viewport { height:60vw; max-height:472px; }
+  }
+</style>
+</head>
+<body>
+  <div class="head">
+    <div class="eyebrow">Happy Stroke</div>
+    <h1>One site, beautiful on every screen</h1>
+    <p>The same site adapts from phone to laptop. Scroll inside either frame — it's the live, interactive design.</p>
+    <div class="hint"><span class="dot"></span> Tip: you can <b>scroll &amp; click</b> inside both frames</div>
+  </div>
+
+  <div class="stage">
+    <div class="laptop-wrap">
+      <div class="device-label">Laptop</div>
+      <div class="laptop">
+        <div class="screen">
+          <div class="chrome">
+            <span class="lights"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></span>
+            <span class="url">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+              happystroke.ma
+            </span>
+          </div>
+          <div class="viewport"><iframe src="Happy Stroke.html" title="Laptop preview" scrolling="yes"></iframe></div>
+        </div>
+        <div class="base"></div>
+      </div>
+    </div>
+
+    <div class="phone-wrap">
+      <div class="device-label">Mobile</div>
+      <div class="phone">
+        <span class="side left"></span><span class="side"></span><span class="side s2"></span>
+        <div class="pscreen">
+          <span class="notch"></span>
+          <iframe src="Happy Stroke.html" title="Mobile preview" scrolling="yes"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

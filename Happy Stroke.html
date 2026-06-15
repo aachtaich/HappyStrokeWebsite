@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Happy Stroke Publishing</title>
+<meta name="description" content="Happy Stroke — meaningful children's books and the 3C storytelling experience by Asmaa Achtaich.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="happy-stroke/styles.css">
+</head>
+<body>
+<div class="app" id="app"></div>
+
+<template id="__bundler_thumbnail">
+  <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <rect width="100" height="100" fill="#f7eedf"/>
+    <circle cx="50" cy="42" r="20" fill="#ee6a33"/>
+    <text x="50" y="49" font-family="sans-serif" font-size="20" fill="#fff" text-anchor="middle">HS</text>
+    <text x="50" y="78" font-family="sans-serif" font-weight="700" font-size="11" fill="#34291f" text-anchor="middle">Happy Stroke</text>
+  </svg>
+</template>
+
+<script>
+/* Tweakable defaults — rewritten by the host when the user changes a Tweak */
+window.__HS_TWEAKS = /*EDITMODE-BEGIN*/{
+  "heroVariant": "A",
+  "accent": "#ef5340"
+}/*EDITMODE-END*/;
+</script>
+<script src="happy-stroke/image-slot.js"></script>
+<script src="happy-stroke/data.js"></script>
+<script src="happy-stroke/delivery.js"></script>
+<script src="happy-stroke/app.js"></script>
+</body>
+</html>
